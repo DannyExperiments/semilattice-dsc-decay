@@ -1,0 +1,17 @@
+---
+cff-version: 1.2.0
+message: Cite this version of the manuscript and proof archive.
+title: Uniform decay of the diagonal-subsemigroup coefficient
+type: software
+authors:
+- name: DannyExperiments
+repository-code: https://github.com/DannyExperiments/semilattice-dsc-decay
+version: 1.0.0
+doi: 10.5281/zenodo.24722010
+preferred-citation:
+  type: article
+  title: Uniform decay of the diagonal-subsemigroup coefficient
+  authors:
+  - name: DannyExperiments
+  doi: 10.5281/zenodo.24722010
+  year: 2026

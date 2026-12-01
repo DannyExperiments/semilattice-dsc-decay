@@ -1,0 +1,15 @@
+name: Exact diagnostic
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: cd verification && python3 -IB check-141.py > ../actual-141.txt
+      - run: diff -u receipts/diagnostic-141.txt actual-141.txt
+      - run: cd verification && node companion-141.js > ../actual-companion-141.txt
+      - run: diff -u receipts/diagnostic-companion-141.txt actual-companion-141.txt

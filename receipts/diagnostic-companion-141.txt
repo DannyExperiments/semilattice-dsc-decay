@@ -1,0 +1,2 @@
+{"semilattices":370,"congruences":9772,"compatibleRelations":44826}
+{"chainCounts":[1,4,36,576]}

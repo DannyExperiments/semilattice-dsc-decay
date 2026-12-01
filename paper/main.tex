@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88> cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5><6><7><8> cmmi8 <9> cmmi9 <10><10.95><12><14.4><17.28><20.74><24.88> cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5><6><7><8> cmsy8 <9> cmsy9 <10><10.95><12><14.4><17.28><20.74><24.88> cmsy10}{}
+\raggedbottom
+\emergencystretch=2em
+\title{Uniform decay of the diagonal-subsemigroup coefficient}
+\date{1 December 2026}
+\begin{document}
+\begin{abstract}
+The ratio of congruences to reflexive compatible relations tends uniformly to zero on finite semilattices. A separate companion improves the upper bound to stretched-exponential decay and computes the ratio for chains.
+\end{abstract}
+\maketitle
+See \cite{source} for the original problem.
+
+The companion gives a stronger rate. The optimal rate and the full set of attainable semilattice ratios remain open in these proofs.
+
+\section*{The theorem and its proof}
+
+\subsection*{Exact source and result}
+
+Callum Barber and Nik Ru\v{s}kuc, \href{https://arxiv.org/pdf/2602.17286v2\#page=15}{Comparing Numbers of Diagonal Subsemigroups and Congruences for Semigroups, arXiv v2, \S{}4, printed/PDF p. 15}, write that ``examples seem to suggest that it converges to 0 as |Y| increases''. This is the catalog's Q4528, not the separate classification of possible ratios (Q4527). Here Y is any nonempty finite semilattice, equivalently a finite meet-semilattice in its natural order. A diagonal subsemigroup is a reflexive meet-compatible relation on Y. A congruence is such a relation that is an equivalence relation. Write \ensuremath{\chi}(Y)=|Cong(Y)|/|Diag(Y)|.
+
+\textbf{Answer:} uniformly over all n-element Y, \ensuremath{\chi}(Y)=O((log n)/\ensuremath{\surd}n). In particular the maximum tends to zero.
+
+\subsection*{1. Distinct compatible relations above each congruence}
+
+Write A=Y/\ensuremath{\theta} for a congruence quotient. Like Y, A is a finite meet-semilattice with bottom 0. For z\ensuremath{\in}A define
+\begin{quote}\small\begin{verbatim}
+R_z = Delta_A  union  {(a,b): a<=b<=z}.
+\end{verbatim}\end{quote}
+Two pairs in the second set have coordinatewise meet in that set, by monotonicity of meet. The meet of a pair in the second set with any diagonal pair also lies in the second set. Two diagonal pairs stay diagonal. Thus R\_z is reflexive and compatible, and R\_z\ensuremath{\cap}R\_z\ensuremath{{}^-}\ensuremath{{}^1}=\ensuremath{\Delta}\_A by antisymmetry. It determines z: the set of b for which (0,b)\ensuremath{\in}R\_z is exactly the principal ideal of z. Pulling R\_z back to Y yields |A| distinct diagonal subsemigroups with symmetric part exactly \ensuremath{\theta}. Distinct \ensuremath{\theta} give disjoint families. Consequently
+\begin{quote}\small\begin{verbatim}
+|Diag(Y)| >= Sum_(thetainCong(Y)) |Y/theta|.
+\end{verbatim}\end{quote}
+
+\subsection*{2. Congruences with few classes are rare}
+
+Every class of \ensuremath{\theta} is closed under meet and has a least element, its meet. Let A\_\ensuremath{\theta} be the set of these minima. For y in Y put m(y) equal to the minimum of its class. If a\ensuremath{\in}A\_\ensuremath{\theta} and a\ensuremath{\le}y, then a=a\ensuremath{\wedge}y is \ensuremath{\theta}-equivalent to a\ensuremath{\wedge}m(y). Since a is the minimum of its own class and a\ensuremath{\wedge}m(y)\ensuremath{\le}a, equality holds and a\ensuremath{\le}m(y). Thus m(y) is the greatest member of A\_\ensuremath{\theta} below y. In particular A\_\ensuremath{\theta} determines \ensuremath{\theta} and its cardinality equals the size of the quotient. The number of congruences with at most r classes is at most \ensuremath{\Sigma}\_(j\ensuremath{\le}r) binom(n,j) \ensuremath{\le} (r+1)n\textasciicircum{}r for integer r\ensuremath{\ge}1.
+
+On the other hand Y has a chain or an antichain of size at least \ensuremath{\surd}n: partition into levels by length of a longest chain ending at a point; each level is an antichain. For each z\ensuremath{\ne}0 the function f\_z(x)=1\{z\ensuremath{\le}x\} is a meet homomorphism to the two-element meet-chain, so for each subset U of the selected chain or antichain's nonzero elements intersect the kernels of f\_z for z\ensuremath{\in}U. In a chosen antichain, a member z is equivalent to 0 precisely when it is not selected. In a chosen chain, consider the comparison of each member z with its predecessor in the selected chain, using 0 below the first nonzero member. These consecutive elements are equivalent precisely when z is not selected: all other optional threshold maps take equal values on those two elements. Hence these are distinct congruences and |Cong(Y)|\ensuremath{\ge}2\textasciicircum{}(\ensuremath{\surd}n-1).
+
+Take r=floor(\ensuremath{\surd}n/(4 log\ensuremath{{}_2} n)) once r\ensuremath{\ge}1. The fraction of congruences with at most r classes is bounded by
+\begin{quote}\small\begin{verbatim}
+(r+1)n^r / 2^(surdn-1) <= 2(r+1)2^(-3surdn/4)=o(1)
+\end{verbatim}\end{quote}
+uniformly. The mean quotient size of a uniform congruence is at least r(1-o(1)), so Step 1 gives \ensuremath{\chi}(Y)\ensuremath{\le}1/[r(1-o(1))]=O((log n)/\ensuremath{\surd}n), as claimed.
+
+\subsection*{Source and overlap audit (November 30, 2026)}
+
+The latest accessible author version is \href{https://arxiv.org/abs/2602.17286}{arXiv:2602.17286v2}, revised October 8. No later publisher edition of this paper was found in focused title/author searches. Barber--Ru\v{s}kuc's \href{https://doi.org/10.1017/S0004972725100166}{prior published paper} concerns when the diagonal subsemigroups are exactly the congruences, not their relative counts as size grows. The current paper's Clifford inequality (Theorem 4.2) bounds the coefficient of a Clifford semigroup by that of its semilattice; it does not bound the latter as semilattice size grows. The familiar representation of semilattice congruences using algebraic subsets (cf. \href{https://math.hawaii.edu/~jb/semilat.pdf}{Freese--Nation}) is consistent with Step 2 but does not count the asymmetric refinements in Step 1. A bounded search on DSC coefficient, diagonal subsemigroups, semilattice congruences, uniform decay and the exact paper title found no matching proof. No exhaustive priority or external review claim. Q4527 and Q4529 remain separate.
+
+\subsection*{Replay scope}
+
+The exact finite replay enumerates all naturally labeled bottomed posets through six points, keeps meet-semilattices, tests all set partitions for meet congruence, and checks uniqueness of their least-element sets and of all constructed compatible relations. The analytic proof is not limited to these sizes.
+
+
+\section*{A stronger upper bound and the chain calculation}
+
+For a finite meet semilattice S of size n, let \ensuremath{\chi}(S)=|Cong(S)|/|Diag(S)|. Here Diag consists of the relations containing the diagonal and closed under coordinatewise meet. Uniformly over S, for sufficiently large n,
+\begin{quote}\small\begin{verbatim}
+chi(S) <= 4  2^(- n^(1/4)/(2surd(log_2 n))).
+\end{verbatim}\end{quote}
+This strengthens the O(log n/\ensuremath{\surd}n) upper bound in Danny's \#141/Q4528. The optimal decay and the list of attainable DSC values remain open here. \href{https://arxiv.org/pdf/2602.17286v2\#page=15}{Barber--Ru\v{s}kuc v2, \S{}4, p. 15}
+
+\subsection*{Many congruences and many compatible partial orders on every quotient}
+
+For a finite meet semilattice P, the bottom 0 is the meet of every element. For a\ensuremath{\in}P, the map f\ensuremath{{}_a}(x)=1 if a\ensuremath{\le}x and 0 otherwise is a meet homomorphism to the two-element chain: a\ensuremath{\le}x\ensuremath{\wedge}y exactly when a\ensuremath{\le}x and a\ensuremath{\le}y. Given a list D of such thresholds and U\ensuremath{\subseteq}D, let \ensuremath{\theta}\ensuremath{{}^U} be the congruence defined by agreement on f\ensuremath{{}_a} for all a\ensuremath{\in}U. Define R\ensuremath{{}^U}=\ensuremath{\le}\ensuremath{\cap}\ensuremath{\theta}\ensuremath{{}^U}. It is a compatible partial order, since \ensuremath{\le} is preserved by meet and \ensuremath{\theta}\ensuremath{{}^U} is a compatible equivalence.
+
+Let h and w be the height and width of P, counting elements. There is a chain 0=c\ensuremath{{}_0}<c\ensuremath{{}_1}<\ensuremath{\cdots}<c\_(h-1) of size h, since a longest chain contains the bottom. Set D=\{c\ensuremath{{}_1},\ldots{},c\_(h-1)\}. Among these thresholds, precisely c\ensuremath{{}_i} distinguishes c\_(i-1) from c\ensuremath{{}_i}. Hence both \ensuremath{\theta}\ensuremath{{}^U} and R\ensuremath{{}^U} recover U through those pairs. If w\ensuremath{\ge}2, take D to be an antichain of size w. Its elements are nonzero. For a\ensuremath{\in}D, among the thresholds in D only a distinguishes 0 from a, which again recovers U for both constructions.
+
+Assigning to each element the length of the longest chain ending there divides P into h antichains, so |P|\ensuremath{\le}hw. The larger of h-1 and w, with the chain construction alone when w=1, is at least \ensuremath{\surd}|P|-1. Thus P has at least 2\textasciicircum{}(\ensuremath{\surd}|P|-1) congruences and at least that many compatible partial orders. If \ensuremath{\pi} maps S onto S/\ensuremath{\theta}, the inverse images of those partial orders are in Diag(S). The symmetric part of each inverse image is exactly \ensuremath{\theta}. Surjectivity preserves distinctness for a fixed \ensuremath{\theta}, and the symmetric part separates the families for different \ensuremath{\theta}.
+
+\subsection*{Congruences with few classes}
+
+Each class of \ensuremath{\theta} has a least element, since it is a nonempty finite meet subsemilattice. The least element m of the class of x is the greatest of all class minima below x. Indeed, if a is any class minimum below x then a=a\ensuremath{\wedge}x is \ensuremath{\theta}-equivalent to a\ensuremath{\wedge}m. Minimality of a in its class gives a\ensuremath{\wedge}m=a. Therefore the set of class minima determines the congruence. There are at most \ensuremath{\Sigma}\_(j=0)\textasciicircum{}r binom(n,j)\ensuremath{\le}2n\textasciicircum{}r congruences with at most r classes, using n\ensuremath{\ge}2 and a geometric sum.
+
+For large n take $r=\lfloor\sqrt n/(2\log_2 n)\rfloor$. The preceding construction on S gives $|\operatorname{Cong}(S)|\ge2^{\sqrt n-1}$. The fraction with at most r classes is at most $2^{2-\sqrt n/2}$, which is below 1/2 for large n. Each of the remaining congruences contributes at least $2^{\sqrt r-1}$ distinct compatible relations. Consequently $\chi(S)\le4\cdot2^{-\sqrt r}$. For sufficiently large n, $r\ge\sqrt n/(4\log_2 n)$, which gives the stated bound.
+
+\subsection*{Scope of checks}
+
+The accompanying replay enumerates all naturally labeled meet semilattices through six elements. It checks the meet-order closure, recovery of the thresholds, class-minimum identification, and the construction on every quotient. The proof supplies the general rate. Focused searches located the source question and prior compatible-relation literature. Independent analytic review checked the threshold witnesses, disjointness of pullbacks, the few-class count and both estimates. The replay is a small-instance diagnostic, not a substitute for the proof or a priority check. The chain formula describes a family of attained values; its priority is not certified.
+
+\subsection*{Q4527 companion | Exact attainable values on chains}
+
+On the n-element chain with meet min, the diagonal subsemigroups number (n!)\ensuremath{{}^2}. For lower endpoint i, the allowed pairs (i,j) with j\ensuremath{\ge}i and pairs (j,i) with j\ensuremath{\ge}i each form an initial segment in j, since taking the meet with the diagonal pair (k,k) shortens either interval. Conversely choose such a segment independently for each lower endpoint and direction. For two allowed pairs, their coordinatewise minimum is one of them when one pair is coordinatewise below the other. Otherwise write them as (x,y) and (u,v) with x\ensuremath{\le}u and v\ensuremath{\le}y. Their meet is (x,v). If x\ensuremath{\le}v it lies in the chosen interval of (x,y). If v\ensuremath{\le}x it lies in the interval of (u,v). Thus every collection of segments gives a diagonal subsemigroup. There are (n-i) choices in each direction when i=0,\ldots{},n-1, giving the product (n!)\ensuremath{{}^2}.
+
+A congruence on the chain has interval classes, since x\ensuremath{\le}y\ensuremath{\le}z and x equivalent to z give x equivalent to y by meeting with y. Conversely each interval partition is the kernel of the monotone map onto its chain of blocks, which preserves min. The n-1 gaps may be cut independently, so \ensuremath{\chi}(C\ensuremath{{}_n})=2\textasciicircum{}(n-1)/(n!)\ensuremath{{}^2}. This realizes an explicit infinite sequence for Q4527 and gives a lower bound for the maximum at each order.
+
+\section*{Verification and disclosure}
+The Lean file supplies supporting checks for the recovery of a congruence from its class minima.
+Finite replays illustrate particular instances. The arguments above establish the general statements.
+The manuscript and its evidence have undergone internal AI-assisted review.
+\bibliographystyle{amsplain}
+\nocite{*}
+\bibliography{references}
+\end{document}

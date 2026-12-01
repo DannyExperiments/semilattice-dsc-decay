@@ -1,0 +1,1 @@
+{'semilattices': 370, 'congruences': 9772, 'compatible_relations': 33408}
